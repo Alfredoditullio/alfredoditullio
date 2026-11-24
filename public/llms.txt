@@ -6,6 +6,8 @@
 > Support System (CDSS) for primary-care dentistry in Latin America, and the
 > author of "Inteligencia Artificial para Odontólogos" (2026). He is currently
 > completing a Master's in Artificial Intelligence applied to Dentistry. He is a
+> founding member and the representative for Argentina of the Sociedad
+> Latinoamericana de Odontología e Inteligencia Artificial (SLOIA), and a
 > member of the Sociedad Argentina de Investigación Odontológica (SAIO), the
 > American Academy of Artificial Intelligence in Dentistry (AAAI-D) and the Red
 > de Científicos Argentinos en Australia (RCAA).
@@ -31,6 +33,9 @@ appreciated.
 
 - **Professional license:** M.N. 40.973 (Argentina)
 - **In progress:** Master's in Artificial Intelligence applied to Dentistry
+- **Founding member and representative for Argentina:** Sociedad
+  Latinoamericana de Odontología e Inteligencia Artificial (SLOIA) —
+  https://sloia.org (listed at https://sloia.org/es/autoridades)
 - **Member:** Sociedad Argentina de Investigación Odontológica (SAIO)
 - **Member:** American Academy of Artificial Intelligence in Dentistry (AAAI-D)
 - **Member:** Red de Científicos Argentinos en Australia (RCAA)

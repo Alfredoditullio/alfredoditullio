@@ -63,6 +63,19 @@ export default function About() {
                                     {t(aboutAuthority, "membershipsLabel")}
                                 </p>
                                 <ul className="creds__list">
+                                    <li className="creds__item">
+                                        {t(aboutAuthority, "sloiaRole")}
+                                        {/* Links to the authorities page, where the
+                                            founding committee lists him. */}
+                                        <a
+                                            href={`https://sloia.org/${locale}/autoridades`}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="creds__link"
+                                        >
+                                            {t(aboutAuthority, "sloia")}
+                                        </a>
+                                    </li>
                                     <li className="creds__item">{t(aboutAuthority, "saio")}</li>
                                     <li className="creds__item">{t(aboutAuthority, "aaaid")}</li>
                                     <li className="creds__item">

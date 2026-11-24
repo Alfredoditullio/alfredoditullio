@@ -127,6 +127,22 @@ const jsonLd = {
             ],
             memberOf: [
                 {
+                    // schema.org Role pattern: the role sits between the person
+                    // and the organization, so the founding position is stated,
+                    // not just the membership.
+                    "@type": "OrganizationRole",
+                    roleName: "Founding member and representative for Argentina",
+                    memberOf: {
+                        "@type": "Organization",
+                        name: "Sociedad Latinoamericana de Odontología e Inteligencia Artificial (SLOIA)",
+                        alternateName: [
+                            "SLOIA",
+                            "Latin American Society of Dentistry and Artificial Intelligence",
+                        ],
+                        url: "https://sloia.org",
+                    },
+                },
+                {
                     "@type": "Organization",
                     name: "Sociedad Argentina de Investigación Odontológica (SAIO)",
                     alternateName: "Argentine Society for Dental Research — Argentine Division of the IADR",

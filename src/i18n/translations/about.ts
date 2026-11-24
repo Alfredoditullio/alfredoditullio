@@ -24,6 +24,14 @@ export const aboutAuthority: Dict = {
         en: "Continuing education in AI for health",
         es: "Formación continua en IA para la salud",
     },
+    sloiaRole: {
+        en: "Founding member and representative for Argentina — ",
+        es: "Miembro fundador y representante de Argentina — ",
+    },
+    sloia: {
+        en: "Sociedad Latinoamericana de Odontología e Inteligencia Artificial (SLOIA)",
+        es: "Sociedad Latinoamericana de Odontología e Inteligencia Artificial (SLOIA)",
+    },
     saio: {
         en: "Sociedad Argentina de Investigación Odontológica (SAIO)",
         es: "Sociedad Argentina de Investigación Odontológica (SAIO)",
