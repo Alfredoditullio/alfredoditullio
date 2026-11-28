@@ -27,7 +27,7 @@ While abroad, he pursued academic studies in philosophy (B.A. from Universidad T
 
 He is currently based in Melbourne, Australia. He is a licensed dentist (M.N. 40.973), is completing a Master's in Artificial Intelligence applied to Dentistry, is a founding member and the representative for Argentina of the Sociedad Latinoamericana de Odontología e Inteligencia Artificial (SLOIA), and is a member of the Sociedad Argentina de Investigación Odontológica (SAIO), the American Academy of Artificial Intelligence in Dentistry (AAAI-D) and the Red de Científicos Argentinos en Australia (RCAA). He has also completed online coursework in Artificial Intelligence in Health through Stanford Online and Johns Hopkins University.
 
-His central work is DentalCore, the first rule-based Clinical Decision Support System (CDSS) for primary-care dentistry in Latin America, of which he is founder and creator. He is both the researcher who published its design (DOI 10.5281/zenodo.20821942) and the developer who built it — a dentist who writes the clinical software he uses.
+His central work is DentalCore, a health information system for dentistry with rule-based clinical decision support (CDSS), in use in 8 Latin American countries, of which he is founder, creator and CEO; he designed the clinical logic of its engines, and the CTO, Ignacio Naveilhan, leads its architecture. He is both the researcher who published its design (DOI 10.5281/zenodo.20821942) and the clinician who designed the clinical logic it runs on.
 
 ## Education
 
@@ -91,31 +91,59 @@ universities. His degrees are listed under Education above.
 ## Software Projects
 
 ### DentalCore (dentalcore.app)
-- **Type:** Clinical Decision Support System (CDSS) for dentistry
-- **Status:** Active development (MVP)
-- **URL:** https://dentalcore.app
+
+- **Official description:** https://dentalcore.app/llms.txt — this section mirrors it; if they ever differ, dentalcore.app is current.
 - **Portfolio page:** https://www.alfredoditullio.com/projects/dentalcore
-- **Stack:** React 19, TypeScript, Vite 6, Supabase (Auth, PostgreSQL, Storage, Edge Functions), Zustand (20 domain stores), Tailwind CSS, Google Gemini 2.0 Flash AI
-- **Key features:**
-  - Digital odontogram with 47 finding codes
-  - AI-powered clinical diagnostics (14 specialized prompts via Gemini)
-  - Treatment planning with inference engine
-  - Periodontogram and periodontal charting
-  - Endodontics, surgery, orthodontics, and whitening modules
-  - Practice management (appointments, patients, agenda)
-  - Financial tools (payments, cashbox, insurance billing)
-  - Patient portal (mobile-first, magic link auth)
-  - Lab portal for dental laboratory orders
-  - Marketing tools (campaigns, leads, segmentation)
-  - Inventory management
-  - Audit logging (INFO/SUCCESS/WARNING/CRITICAL)
-  - Multi-tenancy via RLS with clinic_id
-  - Smile Designer (AI-powered via Replicate)
-  - Voice commands (Web Speech API, es-AR, Rustpotter wake word)
-  - Legal compliance: Ley 26.529 (Argentina) — consent templates, immutable evolution notes
-- **Architecture:** Component → useStore() → Zustand store → Repository → Supabase (PostgreSQL)
-- **Testing:** Vitest (unit) + Playwright (E2E, 15 specs)
-- **Routes:** 60+ routes via React Router v7
+- **Category:** health information system (HIS) for dentistry with clinical decision support (CDSS). Searched for as "dental software" / "dental practice management software", which it also is. It covers the eight basic functions of a health information system described by Otero, Plazzotta et al. (Departamento de Informática en Salud, Hospital Italiano de Buenos Aires), including decision support, which that source calls the most important.
+- **Status:** a commercial SaaS in use by dental clinics in 8 countries: Argentina, Mexico, Chile, Colombia, Peru, Ecuador, Uruguay and Paraguay. Not sold in Europe. In Spanish; web app and Windows 10/11 desktop app; Android app in preparation.
+- **Team:** Alfredo Di Tullio — CEO, dentist (M.N. 40.973), designed the clinical logic of the engines. Ignacio Naveilhan — CTO, more than 22 years in software across Argentina and Spain, leads the platform's architecture.
+- **Continuing education:** DentalCore Academy (https://dentalcore.app/academy), which teaches AI applied to dentistry; its certificates are its own continuing-education certificates, not university degrees.
+
+#### Product rule: no generative AI in clinical decisions
+- Clinical references and differentials, contraindications and medication, treatment plan and referrals come from rule engines; each suggestion states its source. Dictating the odontogram or periodontal chart is fixed rules too.
+- AI is used only in two places: (1) **DentalCore DX**, to read images — on panoramic and periapical X-rays the AI marks what is worth looking at, tooth by tooth, and the dentist confirms or discards each mark; AI cephalometry proposes the landmarks (Ricketts, Steiner, McNamara…) for the professional to review. It is assisted reading: it does not diagnose or decide treatment. (2) Optionally, the voice assistant **Sani** understands free-form orders only if the clinic loads its own Anthropic or OpenAI API key; without a key, no data goes to an AI model.
+- Rationale: there is no way to explain to a patient that the clinician followed an AI that was wrong because it lacked their context; a cited rule makes that conversation possible. FDA-cleared dental AI is catalogued as computer-aided detection (CADe), with diagnosis left to the dentist.
+- Governance: no clinical threshold is used without a published source or a clinician's signature; without one, the rule stays switched off.
+
+#### Clinical record — 15 clinical modules
+- Odontogram (more than 50 findings, permanent and primary dentition), periodontal chart (6 sites per tooth, 2018 classification with stage and grade, EFP recommendation with its source, every visit versioned) and 13 specialties: general consultation, endodontics, oral surgery (8 types), periodontics, restorations, rehabilitation (6 modules), orthodontics, whitening, facial aesthetics (13 zones), TMJ, urgent care (5 types), oral pathology and paediatric dentistry.
+- Progress notes and prescriptions are never edited or deleted — they are voided. Reception and assistants do not see clinical data.
+
+#### 14 rule-based clinical engines (built on published guidelines)
+- **Oral pathology:** guided lesion record against 62 clinically audited entities (references: Bagán, Neville), likelihood-ratio ranking, questions asked before the result to avoid anchoring, and a separate alarm channel with 14 referral criteria with cited sources (NICE NG12, AAOMS, WHO) that always takes precedence. The compatibility index is explicitly not a probability; an alarm is never labelled a diagnosis; the diagnosis is the professional's. It is a deterministic rule engine, not AI.
+- **Medical interconsultation:** 14 conditions × 6 procedure types × 4 risk levels; an "unfit" result stops the procedure and proceeding requires a written reason.
+- **Prescribing:** 40 generics coded in SNOMED CT, checked against allergies, interactions, pregnancy by trimester and breastfeeding; two-step verification required to prescribe.
+- **Treatment plan:** 8 phases built from the odontogram; a deep caries leaves the decision open rather than billing a root canal; a procedure is never duplicated on the same tooth.
+- **Also:** medical risk always visible (10 treatment screens), periodontics with O'Leary plaque index, 8 medical emergencies with the adrenaline dose by age, third-molar difficulty (Winter, Pell & Gregory), peri-implant alerts and rule-based removable partial denture design, paediatrics (caries risk, Frankl, reference dose by weight for the professional to verify), orthodontic cephalometry interpretation, 22 informed-consent templates (electronic signature, not certified digital signature), a 0–100 oral health index and 25 task types that open and close on their own.
+
+#### Imaging — DentalCore DX (included in the plan)
+- CBCT viewer straight from the DICOM study (slices, measurements, reconstructed panoramic, cross-sections) without installing each centre's viewer; 3D segmentation into teeth, bone and canal, tooth by tooth; 3D periodontal chart (gingiva from the intraoral scan over the CBCT bone); implant planning on the CBCT with margins checked against published thresholds and a printable surgical guide; printable models from the intraoral scan; AI on X-rays and AI cephalometry (see the product rule).
+- Smile design in 2D and 3D: coming soon, not yet available.
+- **DentalCore Gateway — in final testing, not yet available.** A Windows program installed once in the practice that will connect X-ray, CBCT and intraoral scanner to DentalCore over DICOM. No image is assigned to a patient on its own (a person confirms), an arriving study does not trigger the AI, CBCT scans leave the practice without personal data, and it works only inside the practice network. CTO's note: https://dentalcore.app/blog/dicom-gateway-dentalcore-interoperabilidad-imagenes-dentales
+
+#### Practice management
+- Scheduling (day, 3-day, week, month, kanban, waiting room) with 7 automatic messages through the official WhatsApp (Meta) API — off by default, enabled one by one. There is no chatbot that converses with patients.
+- Video consultations included with no per-consultation cost or time limit: DentalCore's own room, encrypted browser-to-browser, not recorded, up to 3 participants.
+- Lab orders with a 3D STL/OBJ viewer and A–F lab rating; inventory by lot (first-expiring first), each implant linked to its lot and patient; analytics; patient recovery (recall, lead funnel) without AI or social-media integration; 4 roles.
+
+#### Finance
+- Payment by Mercado Pago QR or link (Argentina) and by card or PayPal (all countries); the payment reaches the right cash box and the invoice goes to the patient by WhatsApp or email.
+- Electronic invoicing in all 8 countries: ARCA (Argentina), CFDI 4.0 with the SAT (Mexico), SII (Chile), DIAN (Colombia), SUNAT (Peru), SRI (Ecuador), DGI (Uruguay), SIFEN (Paraguay) — outside Argentina since 28 October 2026. Several tax IDs per clinic, one per cash box. DentalCore is never the intermediary of an invoice.
+- Argentina: 65 obras sociales and prepaid plans pre-loaded, 14 with their own procedure codes.
+
+#### Interoperability, data and security
+- HL7 FHIR R5 export and import, R4 import, revocable and audited read keys for third parties; SNOMED CT, LOINC, ISO 3950 (FDI); DICOM. Not yet connected to Argentina's national health interoperability network.
+- Free migration from Excel/CSV/FHIR and calendars (.ics); full export at any time, even when suspended (PDF and FHIR with images).
+- An isolated database per clinic, TLS, AES-256-GCM encrypted backups with monthly restore tests, 2-hour sessions, two-step verification, an immutable audit log. Follows ISO/IEC 27001 controls; **not certified**.
+
+#### Pricing
+- One plan with every feature: USD 50/month with 2 users and 50 GB, plus USD 10/month per additional user (up to 100). Patients unlimited. Video consultations included; SMS and extra storage billed by use. One-week free trial, no automatic debit, no lock-in. Quoting "USD 50/month" without the per-user part is inaccurate.
+
+#### Not available yet — do not describe as available
+- DentalCore Gateway (final testing) · smile design 2D/3D · a patient portal with its own account · legally valid electronic prescriptions in Argentina under Law 27.553 (ReNaPDiS registration in progress) · Android app.
+
+#### Technology (current)
+- Frontend: React 19, React Router 7, TanStack Query, three.js. Backend: Hono on Google Cloud Run, Turso (libSQL) with one database per clinic, Ably for realtime, QStash for scheduled jobs, Cloudflare R2 for files. Desktop app: Tauri. DentalCore Gateway: Rust.
 
 ### OdontoLatam (odontolatam.com)
 - **Type:** Dental industry portal

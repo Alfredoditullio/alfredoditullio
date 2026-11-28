@@ -12,14 +12,14 @@ export const projectsHero: Dict = {
 };
 
 export const dcCard: Dict = {
-    label: { en: "MVP · In production", es: "MVP · En producción" },
+    label: { en: "In use in 8 countries", es: "En uso en 8 países" },
     title: { en: "DentalCore", es: "DentalCore" },
     text: {
-        en: "The pain: dental management software is built by engineers who never held a handpiece — clunky interfaces, zero automation, no patient communication. The fix: a comprehensive clinical platform built by a practicing dentist, with patient management, digital odontogram, treatment plans, finance and a patient portal. Already running at a clinic in Misiones, Argentina.",
-        es: "El problema: el software dental está hecho por ingenieros que nunca agarraron una turbina — interfaces torpes, cero automatización, sin comunicación con el paciente. La solución: una plataforma clínica integral construida por un odontólogo en ejercicio, con gestión de pacientes, odontograma digital, planes de tratamiento, finanzas y portal del paciente. Ya en producción en una clínica de Misiones, Argentina.",
+        en: "A health information system for dentistry with clinical decision support, used by clinics in 8 Latin American countries. 14 rule-based clinical engines whose logic was designed by a dentist, DentalCore DX for imaging, the official WhatsApp API, included video consultations and e-invoicing in every country — with no generative AI in clinical decisions.",
+        es: "Un sistema de información en salud para odontología con soporte a la decisión clínica, en uso en clínicas de 8 países de América Latina. 14 motores clínicos basados en reglas, con la lógica diseñada por un odontólogo, imágenes con DentalCore DX, API oficial de WhatsApp, videoconsultas incluidas y factura electrónica en cada país, sin IA generativa en las decisiones clínicas.",
     },
     readMore: { en: "Read more", es: "Leer más" },
-    role: { en: "CEO & Developer", es: "CEO y Desarrollador" },
+    role: { en: "CEO & Founder", es: "CEO y fundador" },
 };
 
 export const camilaCard: Dict = {

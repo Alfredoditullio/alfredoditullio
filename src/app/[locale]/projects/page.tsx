@@ -44,9 +44,9 @@ export default function Projects() {
                             <p className="card__text">{t(dcCard, "text")}</p>
                             <div className="card__meta">
                                 <span className="tag tag--accent">{t(dcCard, "role")}</span>
-                                <span className="tag">React 19</span>
-                                <span className="tag">TypeScript</span>
-                                <span className="tag">Supabase</span>
+                                <span className="tag">CDSS</span>
+                                <span className="tag">DentalCore DX</span>
+                                <span className="tag">HL7 FHIR</span>
                             </div>
                             <span className="card__cta">{t(dcCard, "readMore")} <i className="fa-solid fa-arrow-right"></i></span>
                         </div>

@@ -4,30 +4,25 @@ import Link from "@/components/LocaleLink";
 import Reveal from "@/components/Reveal";
 import { useLanguage } from "@/i18n/context";
 import {
-    dcHero, dcCdss, dcPathology, dcEngines, dcEngineItems,
-    dcEvidence, dcEvidenceItems, dcWhy, dcWhyItems,
-    dcLatam, dcModules, dcBehind,
+    dcHero, dcFacts, dcCdss, dcRule, dcDx, dcDxItems, dcGateway, dcGatewayPoints,
+    dcPathology, dcEngines, dcEngineItems, dcModules, dcModuleList,
+    dcPractice, dcPracticeItems, dcFinance, dcLatam, dcCountries,
+    dcInterop, dcInteropItems, dcSecurity, dcSecurityItems, dcPricing,
+    dcEvidence, dcEvidenceItems, dcResearch, dcBehind,
 } from "@/i18n/translations/dentalcore";
 
-const modules = [
-    { nameEn: "Digital Odontogram", nameEs: "Odontograma Digital", detailEn: "47 clinical findings, 3-step workflow", detailEs: "47 hallazgos clínicos, flujo de 3 pasos" },
-    { nameEn: "Periodontal Charting", nameEs: "Periodontograma", detailEn: "Full perio protocol and tracking", detailEs: "Protocolo periodontal completo" },
-    { nameEn: "Endodontics", nameEs: "Endodoncia", detailEn: "Conductometry, case management", detailEs: "Conductometría y gestión de casos" },
-    { nameEn: "Oral Surgery", nameEs: "Cirugía", detailEn: "3M classification, surgical planning", detailEs: "Clasificación 3M, planificación quirúrgica" },
-    { nameEn: "Implantology", nameEs: "Implantología", detailEn: "Surgical planning and follow-up", detailEs: "Planificación quirúrgica y seguimiento" },
-    { nameEn: "Orthodontics", nameEs: "Ortodoncia", detailEn: "Treatment tracking and progress", detailEs: "Seguimiento de tratamiento" },
-    { nameEn: "Whitening", nameEs: "Blanqueamiento", detailEn: "Protocols, shade records and consent", detailEs: "Protocolos, registro y consentimiento" },
-    { nameEn: "Aesthetics", nameEs: "Estética", detailEn: "Cosmetic treatment planning", detailEs: "Planificación de tratamientos estéticos" },
-    { nameEn: "Patient Management", nameEs: "Gestión de Pacientes", detailEn: "Health score, alerts, full records", detailEs: "Health score, alertas, fichas completas" },
-    { nameEn: "Smart Scheduling", nameEs: "Agenda Inteligente", detailEn: "Drag-and-drop, WhatsApp reminders", detailEs: "Drag-and-drop, recordatorios por WhatsApp" },
-    { nameEn: "Finance & MercadoPago", nameEs: "Finanzas + MercadoPago", detailEn: "Payments, insurance, integrated POS", detailEs: "Pagos, obras sociales, POS integrado" },
-    { nameEn: "Patient Portal", nameEs: "Portal del Paciente", detailEn: "Mobile-first access, signed consents", detailEs: "Acceso mobile-first, consentimientos firmados" },
-    { nameEn: "WhatsApp Bot", nameEs: "Bot de WhatsApp", detailEn: "9 automations: confirmations, reminders, results", detailEs: "9 automatizaciones: confirmaciones, recordatorios, resultados" },
-    { nameEn: "Voice Control", nameEs: "Control por voz", detailEn: "Hands-free clinical notes dictation", detailEs: "Dictado de notas clínicas sin manos" },
-    { nameEn: "OdontoLatam Community", nameEs: "Comunidad OdontoLatam", detailEn: "Built-in professional community access", detailEs: "Acceso integrado a la comunidad profesional" },
+const papers = [
+    {
+        title: "¿Debe un odontólogo comprender cómo funciona la inteligencia artificial? Desafíos para la alfabetización en IA en la educación odontológica",
+        meta: "Alfredo Di Tullio · Zenodo, 2026 · DOI 10.5281/zenodo.23835950 · CC BY 4.0",
+        url: "https://zenodo.org/records/23835950",
+    },
+    {
+        title: "DentalCore: Design and Implementation of a Rule-Based Clinical Decision Support System (CDSS) for Primary-Care Dentistry in Latin America",
+        meta: "Alfredo Di Tullio · Zenodo, 2026 · DOI 10.5281/zenodo.20821942 · CC BY 4.0",
+        url: "https://zenodo.org/records/20821942",
+    },
 ];
-
-const countries = ["Argentina", "México", "Colombia", "Chile", "Perú", "Ecuador", "Uruguay", "Paraguay", "Bolivia", "Costa Rica", "República Dominicana", "Guatemala"];
 
 export default function DentalCore() {
     const { locale, t } = useLanguage();
@@ -49,17 +44,29 @@ export default function DentalCore() {
                     <a href="https://dentalcore.app" target="_blank" rel="noreferrer" className="btn btn--primary">
                         {t(dcHero, "btnLive")} <i className="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
-                    <a href="https://dentalcore.app/blog/dentalcore-para-consultorios-chicos" target="_blank" rel="noreferrer" className="btn">
-                        {t(dcHero, "btnBlog")}
+                    <a href="https://dentalcore.app/blog/detectar-no-es-diagnosticar-ia-dental" target="_blank" rel="noreferrer" className="btn">
+                        {t(dcHero, "btnSecondary")}
                     </a>
                 </div>
             </Reveal>
 
             <Reveal as="section" className="section project-screenshot">
-                <img src="/assets/img/portfolio/dentalcore.webp" alt="DentalCore — Clinical Decision Support System for dentistry" className="project-screenshot__img" />
+                <img src="/assets/img/portfolio/dentalcore.webp" alt="DentalCore — health information system for dentistry with clinical decision support" className="project-screenshot__img" />
             </Reveal>
 
-            {/* CDSS positioning */}
+            {/* Key facts */}
+            <Reveal as="section" className="section">
+                <div className="stats-row stats-row--four">
+                    {dcFacts.map((f) => (
+                        <div key={f.num + f.label.en} className="stat-card">
+                            <span className="stat-card__num">{f.num}</span>
+                            <span className="stat-card__label">{f.label[l]}</span>
+                        </div>
+                    ))}
+                </div>
+            </Reveal>
+
+            {/* Category */}
             <section className="section">
                 <Reveal>
                     <p className="section__eyebrow">{t(dcCdss, "eyebrow")}</p>
@@ -83,7 +90,87 @@ export default function DentalCore() {
                 </Reveal>
             </section>
 
-            {/* Oral pathology motor — featured */}
+            {/* Product rule: where AI is and isn't used */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcRule, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcRule, "title")}</h2>
+                    <p className="section__intro">{t(dcRule, "intro")}</p>
+                </Reveal>
+                <Reveal delay={1}>
+                    <div className="rule-grid">
+                        <div className="comparison__col comparison__col--accent">
+                            <span className="comparison__label">{t(dcRule, "noAiLabel")}</span>
+                            <p className="comparison__text">{t(dcRule, "noAiText")}</p>
+                        </div>
+                        <div className="comparison__col comparison__col--neutral">
+                            <span className="comparison__label">{t(dcRule, "voiceLabel")}</span>
+                            <p className="comparison__text">{t(dcRule, "voiceText")}</p>
+                        </div>
+                        <div className="comparison__col comparison__col--neutral">
+                            <span className="comparison__label">{t(dcRule, "imgLabel")}</span>
+                            <p className="comparison__text">{t(dcRule, "imgText")}</p>
+                        </div>
+                    </div>
+                </Reveal>
+                <Reveal delay={2}>
+                    <p className="section__intro dc-note">{t(dcRule, "why")}</p>
+                </Reveal>
+            </section>
+
+            {/* DentalCore DX */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcDx, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcDx, "title")}</h2>
+                    <p className="section__intro">{t(dcDx, "intro")}</p>
+                </Reveal>
+                <Reveal delay={1}>
+                    <div className="feature-grid">
+                        {dcDxItems.map((f) => (
+                            <div key={f.title.en} className="feature">
+                                <h3 className="feature__title">{f.title[l]}</h3>
+                                <p className="feature__text">{f.text[l]}</p>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
+                <Reveal delay={2}>
+                    <p className="dc-note">
+                        <span className="status-pill status-pill--soon">{l === "es" ? "Próximamente" : "Coming soon"}</span>{" "}
+                        {t(dcDx, "soon")}
+                    </p>
+                </Reveal>
+            </section>
+
+            {/* DentalCore Gateway — stated as not yet available */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcGateway, "eyebrow")}</p>
+                    <h2 className="section__title">
+                        {t(dcGateway, "title")}{" "}
+                        <span className="status-pill status-pill--testing">{t(dcGateway, "status")}</span>
+                    </h2>
+                    <p className="section__intro">{t(dcGateway, "text")}</p>
+                </Reveal>
+                <Reveal delay={1}>
+                    <ul className="check-list">
+                        {dcGatewayPoints.map((p) => (
+                            <li key={p.en}>{p[l]}</li>
+                        ))}
+                    </ul>
+                    <a
+                        href="https://dentalcore.app/blog/dicom-gateway-dentalcore-interoperabilidad-imagenes-dentales"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="dc-link"
+                    >
+                        {t(dcGateway, "note")} <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </Reveal>
+            </section>
+
+            {/* Oral pathology engine */}
             <section className="section">
                 <Reveal>
                     <p className="section__eyebrow">{t(dcPathology, "eyebrow")}</p>
@@ -91,7 +178,7 @@ export default function DentalCore() {
                     <p className="section__intro">{t(dcPathology, "intro")}</p>
                 </Reveal>
                 <Reveal delay={1}>
-                    <div className="stats-row">
+                    <div className="stats-row stats-row--three">
                         <div className="stat-card">
                             <span className="stat-card__num">{t(dcPathology, "statNum")}</span>
                             <span className="stat-card__label">{t(dcPathology, "statLabel")}</span>
@@ -118,7 +205,7 @@ export default function DentalCore() {
                 </Reveal>
             </section>
 
-            {/* 17 clinical engines */}
+            {/* The 14 engines in practice */}
             <section className="section">
                 <Reveal>
                     <p className="section__eyebrow">{t(dcEngines, "eyebrow")}</p>
@@ -137,6 +224,115 @@ export default function DentalCore() {
                 </Reveal>
             </section>
 
+            {/* Clinical modules */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcModules, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcModules, "title")}</h2>
+                    <p className="section__intro">{t(dcModules, "intro")}</p>
+                </Reveal>
+                <Reveal delay={1}>
+                    <ul className="module-chips">
+                        {dcModuleList.map((m) => (
+                            <li key={m.en} className="tag">{m[l]}</li>
+                        ))}
+                    </ul>
+                </Reveal>
+            </section>
+
+            {/* Practice management */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcPractice, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcPractice, "title")}</h2>
+                    <p className="section__intro">{t(dcPractice, "intro")}</p>
+                </Reveal>
+                <Reveal delay={1}>
+                    <div className="feature-grid">
+                        {dcPracticeItems.map((f) => (
+                            <div key={f.title.en} className="feature">
+                                <h3 className="feature__title">{f.title[l]}</h3>
+                                <p className="feature__text">{f.text[l]}</p>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
+            </section>
+
+            {/* Finance + countries */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcFinance, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcFinance, "title")}</h2>
+                    <p className="section__intro">{t(dcFinance, "intro")}</p>
+                </Reveal>
+            </section>
+
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcLatam, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcLatam, "title")}</h2>
+                    <p className="section__intro">{t(dcLatam, "intro")}</p>
+                </Reveal>
+                <Reveal delay={1}>
+                    <div className="modules-grid">
+                        {dcCountries.map((c) => (
+                            <div key={c.name} className="module">
+                                <h3 className="module__name">{c.name}</h3>
+                                <p className="module__detail">
+                                    <strong>{c.invoice}</strong> · {c.coverage[l]}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
+            </section>
+
+            {/* Interoperability */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcInterop, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcInterop, "title")}</h2>
+                </Reveal>
+                <Reveal delay={1}>
+                    <div className="feature-grid">
+                        {dcInteropItems.map((f) => (
+                            <div key={f.title.en} className="feature">
+                                <h3 className="feature__title">{f.title[l]}</h3>
+                                <p className="feature__text">{f.text[l]}</p>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
+            </section>
+
+            {/* Security */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcSecurity, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcSecurity, "title")}</h2>
+                </Reveal>
+                <Reveal delay={1}>
+                    <ul className="check-list">
+                        {dcSecurityItems.map((s) => (
+                            <li key={s.en}>{s[l]}</li>
+                        ))}
+                    </ul>
+                </Reveal>
+            </section>
+
+            {/* Pricing */}
+            <section className="section">
+                <Reveal>
+                    <p className="section__eyebrow">{t(dcPricing, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcPricing, "title")}</h2>
+                    <p className="section__intro">{t(dcPricing, "text")}</p>
+                    <a href="https://dentalcore.app/pricing" target="_blank" rel="noreferrer" className="btn">
+                        {t(dcPricing, "btn")} <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </Reveal>
+            </section>
+
             {/* Evidence */}
             <section className="section">
                 <Reveal>
@@ -145,7 +341,7 @@ export default function DentalCore() {
                     <p className="section__intro">{t(dcEvidence, "intro")}</p>
                 </Reveal>
                 <Reveal delay={1}>
-                    <div className="stats-row">
+                    <div className="stats-row stats-row--three">
                         {dcEvidenceItems.map((e) => (
                             <div key={e.stat} className="stat-card stat-card--with-source">
                                 <span className="stat-card__num">{e.stat}</span>
@@ -157,92 +353,30 @@ export default function DentalCore() {
                 </Reveal>
             </section>
 
-            {/* Why DentalCore */}
+            {/* Research */}
             <section className="section">
                 <Reveal>
-                    <p className="section__eyebrow">{t(dcWhy, "eyebrow")}</p>
-                    <h2 className="section__title">{t(dcWhy, "title")}</h2>
-                    <p className="section__intro">{t(dcWhy, "intro")}</p>
+                    <p className="section__eyebrow">{t(dcResearch, "eyebrow")}</p>
+                    <h2 className="section__title">{t(dcResearch, "title")}</h2>
+                    <p className="section__intro">{t(dcResearch, "intro")}</p>
                 </Reveal>
                 <Reveal delay={1}>
-                    <div className="feature-grid">
-                        {dcWhyItems.map((f) => (
-                            <div key={f.title.en} className="feature">
-                                <h3 className="feature__title">{f.title[l]}</h3>
-                                <p className="feature__text">{f.text[l]}</p>
-                            </div>
-                        ))}
-                    </div>
-                </Reveal>
-            </section>
-
-            {/* Latin America coverage */}
-            <section className="section">
-                <Reveal>
-                    <p className="section__eyebrow">{t(dcLatam, "eyebrow")}</p>
-                    <h2 className="section__title">{t(dcLatam, "title")}</h2>
-                    <p className="section__intro">{t(dcLatam, "intro")}</p>
-                </Reveal>
-                <Reveal delay={1}>
-                    <div className="modules-grid">
-                        {countries.map((c) => (
-                            <div key={c} className="module">
-                                <h3 className="module__name">{c}</h3>
-                                <p className="module__detail">{t(dcLatam, "available")}</p>
-                            </div>
-                        ))}
-                    </div>
-                </Reveal>
-            </section>
-
-            {/* Modules */}
-            <section className="section">
-                <Reveal>
-                    <p className="section__eyebrow">{t(dcModules, "eyebrow")}</p>
-                    <h2 className="section__title">{t(dcModules, "title")}</h2>
-                    <p className="section__intro">{t(dcModules, "intro")}</p>
-                </Reveal>
-                <Reveal delay={1}>
-                    <div className="modules-grid">
-                        {modules.map((m) => (
-                            <div key={m.nameEn} className="module">
-                                <h3 className="module__name">{l === "es" ? m.nameEs : m.nameEn}</h3>
-                                <p className="module__detail">{l === "es" ? m.detailEs : m.detailEn}</p>
-                            </div>
-                        ))}
-                    </div>
-                </Reveal>
-            </section>
-
-            {/* Academic Research */}
-            <section className="section">
-                <Reveal>
-                    <p className="section__eyebrow">{l === "es" ? "Investigación Académica" : "Academic Research"}</p>
-                    <h2 className="section__title">{l === "es" ? "Publicación Científica" : "Scientific Publication"}</h2>
-                    <p className="section__intro" style={{ marginBottom: "1.5rem" }}>
-                        {l === "es"
-                            ? "DentalCore está respaldado por investigación académica publicada con revisión abierta y licencia Creative Commons."
-                            : "DentalCore is backed by published academic research with open peer review and a Creative Commons license."}
-                    </p>
-                </Reveal>
-                <Reveal delay={1}>
-                    <div className="comparison__col comparison__col--accent" style={{ padding: "2rem" }}>
-                        <h3 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: "0.75rem", lineHeight: 1.4 }}>
-                            DentalCore: Design and Implementation of a Rule-Based Clinical Decision Support System (CDSS) for Primary-Care Dentistry in Latin America
-                        </h3>
-                        <p style={{ opacity: 0.8, marginBottom: "0.5rem" }}>Alfredo Di Tullio — Zenodo, 2026</p>
-                        <p style={{ opacity: 0.7, fontSize: "0.9rem", marginBottom: "1.25rem" }}>
-                            DOI: 10.5281/zenodo.20821942 · CC BY 4.0
-                        </p>
-                        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                            <a href="https://zenodo.org/records/20821942" target="_blank" rel="noreferrer" className="btn btn--primary" style={{ fontSize: "0.85rem" }}>
-                                {l === "es" ? "Leer Paper" : "Read Paper"} <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                    <div className="research-list">
+                        {papers.map((p) => (
+                            <a key={p.url} href={p.url} target="_blank" rel="noreferrer" className="research-card">
+                                <h3 className="research-card__title">{p.title}</h3>
+                                <p className="research-card__meta">{p.meta}</p>
                             </a>
-                            <a href="https://orcid.org/0009-0008-7398-9549" target="_blank" rel="me noopener noreferrer" className="btn" style={{ fontSize: "0.85rem" }}>
-                                ORCID Profile <i className="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
+                        ))}
                     </div>
+                    <a
+                        href="https://orcid.org/0009-0008-7398-9549"
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        className="dc-link"
+                    >
+                        ORCID 0009-0008-7398-9549 <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
                 </Reveal>
             </section>
 

@@ -1,37 +1,22 @@
 import type { Metadata } from "next";
-import { alternatesFor, isLocale, localizedUrl } from "@/i18n/routing";
+import { alternatesFor, byLocale, isLocale, localizedUrl, type Locale } from "@/i18n/routing";
 
-const base: Metadata = {
-    title: "DentalCore — Clinical Decision Support System for Dentistry in Latin America",
-    description:
-        "DentalCore is the first Clinical Decision Support System (CDSS) for dentistry in Latin America. Features a rule-based oral pathology detection engine with 62 clinically audited entities, digital odontogram with 47 finding codes, 17 clinical engines, treatment planning, pharmacological interaction checker, and practice management. Created by dentist and developer Alfredo Di Tullio. Published research: DOI 10.5281/zenodo.20821942.",
-    openGraph: {
-        title: "DentalCore — First Dental CDSS for Latin America",
-        description:
-            "First Clinical Decision Support System for dentistry in Latin America. Rule-based oral pathology detection, digital odontogram, treatment planning, and practice management. By Alfredo Di Tullio.",
-        url: "https://www.alfredoditullio.com/projects/dentalcore",
-    },
-    keywords: [
-        "DentalCore",
-        "dental software",
-        "clinical decision support system",
-        "CDSS",
-        "dental informatics",
-        "odontogram digital",
-        "dental AI",
-        "oral pathology detection",
-        "practice management",
-        "rule-based clinical decision support",
-        "primary care dentistry",
-        "Latin America",
-        "digital health",
-        "software dental",
-        "Alfredo Di Tullio",
-        "React",
-        "TypeScript",
-        "Supabase",
-    ],
-};
+const PATH = "/projects/dentalcore";
+
+function copy(locale: Locale) {
+    return {
+        title: byLocale(
+            locale,
+            "DentalCore — Health information system for dentistry with clinical decision support",
+            "DentalCore — Sistema de información en salud para odontología con soporte a la decisión clínica"
+        ),
+        description: byLocale(
+            locale,
+            "DentalCore is a health information system for dentistry with clinical decision support (CDSS), used in 8 Latin American countries: 15 clinical modules, 14 rule-based clinical engines, DentalCore DX imaging with AI-assisted reading the dentist confirms, the official WhatsApp API, included video consultations and e-invoicing in all 8 countries. Created by dentist Alfredo Di Tullio.",
+            "DentalCore es un sistema de información en salud para odontología con soporte a la decisión clínica (CDSS), en uso en 8 países de América Latina: 15 módulos clínicos, 14 motores clínicos basados en reglas, imágenes con DentalCore DX y lectura asistida por IA que confirma el odontólogo, API oficial de WhatsApp, videoconsultas incluidas y factura electrónica en los 8 países. Creado por el odontólogo Alfredo Di Tullio."
+        ),
+    };
+}
 
 export async function generateMetadata({
     params,
@@ -39,83 +24,113 @@ export async function generateMetadata({
     params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
     const { locale: raw } = await params;
-    const locale = isLocale(raw) ? raw : "en";
+    const locale: Locale = isLocale(raw) ? raw : "en";
+    const { title, description } = copy(locale);
     return {
-        ...base,
-        alternates: alternatesFor("/projects/dentalcore", locale),
-        openGraph: base.openGraph
-            ? { ...base.openGraph, url: localizedUrl("/projects/dentalcore", locale) }
-            : undefined,
+        title,
+        description,
+        keywords: [
+            "DentalCore",
+            "software dental",
+            "software odontológico",
+            "sistema de información en salud odontología",
+            "CDSS odontología",
+            "soporte a la decisión clínica",
+            "dental software Latin America",
+            "clinical decision support system dentistry",
+            "DentalCore DX",
+            "DICOM",
+            "HL7 FHIR",
+            "factura electrónica odontología",
+            "Alfredo Di Tullio",
+        ],
+        alternates: alternatesFor(PATH, locale),
+        openGraph: { title, description, url: localizedUrl(PATH, locale) },
     };
 }
 
+const COUNTRIES = ["Argentina", "México", "Chile", "Colombia", "Perú", "Ecuador", "Uruguay", "Paraguay"];
+
+/*
+ * The SoftwareApplication carries the SAME @id dentalcore.app uses
+ * (https://dentalcore.app/#software), so both sites describe one entity and
+ * crawlers merge them instead of seeing two DentalCores. Every claim mirrors
+ * dentalcore.app/llms.txt; keep them in sync — this block is machine-readable
+ * and any model will quote a stale number from it.
+ */
 const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "DentalCore",
-    applicationCategory: "HealthApplication",
-    applicationSubCategory: "Clinical Decision Support System",
-    operatingSystem: "Web",
-    url: "https://dentalcore.app",
-    description:
-        "First Clinical Decision Support System (CDSS) for dentistry in Latin America. World's first dental software with an integrated oral pathology detection engine: 62 clinically audited entities and 14 referral criteria with cited sources. 17 rule-based clinical engines — the system suggests, the professional signs.",
-    keywords:
-        "software dental, CDSS dental, sistema apoyo decision clinica odontologia, motor clinico, deteccion patologia oral, cancer oral, deteccion temprana, software dental Argentina, software dental Mexico, software dental Latinoamerica, dental clinical decision support, dental practice management",
-    // Precio real de dentalcore.app. Si cambia alla, cambia aca: este JSON-LD
-    // es legible por maquina y un numero viejo lo cita cualquier modelo.
-    offers: {
-        "@type": "Offer",
-        price: "50",
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-        description: "One plan with everything included: USD 50/month for 2 users, plus USD 10/month per additional user. A user is anyone with their own login — not only dentists. Patients are unlimited and never charged.",
-    },
-    author: {
-        "@type": "Person",
-        "@id": "https://www.alfredoditullio.com/#person",
-        name: "Alfredo Di Tullio",
-        jobTitle: "Dentist, Researcher, CEO & Founder",
-        url: "https://www.alfredoditullio.com",
-        description:
-            "Dentist (M.N. 40.973) and researcher in artificial intelligence applied to dentistry, currently completing a Master's in the field. Member of the Red de Científicos Argentinos en Australia (RCAA). Founder and creator of DentalCore.",
-        sameAs: [
-            "https://dentalcore.app",
-            "https://dentalcore.app/about#alfredo-di-tullio",
-            "https://orcid.org/0009-0008-7398-9549",
-            "https://zenodo.org/records/20821942",
-            "https://www.linkedin.com/in/alfredo-di-tullio/",
-        ],
-        identifier: {
-            "@type": "PropertyValue",
-            propertyID: "ORCID",
-            value: "0009-0008-7398-9549",
-            url: "https://orcid.org/0009-0008-7398-9549",
+    "@graph": [
+        {
+            "@type": "SoftwareApplication",
+            "@id": "https://dentalcore.app/#software",
+            name: "DentalCore",
+            url: "https://dentalcore.app",
+            applicationCategory: "HealthApplication",
+            applicationSubCategory: "Health information system (HIS) for dentistry with clinical decision support (CDSS)",
+            operatingSystem: "Web, Windows 10, Windows 11",
+            inLanguage: "es",
+            description:
+                "Health information system for dentistry with clinical decision support (CDSS), used by dental clinics in 8 Latin American countries. Digital clinical records with an interactive odontogram and periodontal chart, 15 clinical modules and 14 rule-based clinical engines built on published guidelines. DentalCore does not use generative models for clinical decisions: AI is used only to read images (DentalCore DX, where the dentist confirms every mark) and, optionally, in a voice assistant that runs on the clinic's own API key. The tool suggests; the dentist decides and signs.",
+            publisher: { "@id": "https://dentalcore.app/#organization" },
+            author: { "@id": "https://www.alfredoditullio.com/#person" },
+            creator: [
+                { "@id": "https://www.alfredoditullio.com/#person" },
+                { "@id": "https://dentalcore.app/about#ignacio-naveilhan" },
+            ],
+            areaServed: COUNTRIES.map((name) => ({ "@type": "Country", name })),
+            citation: [
+                { "@id": "https://doi.org/10.5281/zenodo.20821942" },
+                { "@id": "https://doi.org/10.5281/zenodo.23835950" },
+            ],
+            offers: {
+                "@type": "Offer",
+                price: "50",
+                priceCurrency: "USD",
+                availability: "https://schema.org/InStock",
+                description:
+                    "One plan with every feature: USD 50/month with 2 users and 50 GB, plus USD 10/month per additional user (up to 100). A user is anyone with their own login, in any role; patients are unlimited and free. Video consultations included; SMS and extra storage billed by use. One-week free trial, no automatic debit, no lock-in.",
+                url: "https://dentalcore.app/pricing",
+            },
+            featureList: [
+                "15 clinical modules: odontogram, periodontal chart and 13 specialties",
+                "14 rule-based clinical engines built on published guidelines",
+                "Odontogram with more than 50 findings, permanent and primary dentition",
+                "Periodontal chart: 6 sites per tooth, 2018 classification, EFP recommendation with its source",
+                "Oral pathology: guided lesion record against 62 clinically audited entities and 14 referral criteria with cited sources (NICE NG12, AAOMS, WHO); the diagnosis is the professional's",
+                "Medical interconsultation: 14 conditions × 6 procedure types × 4 risk levels",
+                "Prescribing checks: 40 generics coded in SNOMED CT against allergies, interactions, pregnancy by trimester and breastfeeding",
+                "Treatment plan in 8 phases built from the odontogram",
+                "8 medical emergencies in the chair with the adrenaline dose by age",
+                "22 informed-consent templates with remote signature and ID verification (electronic signature, not certified digital signature)",
+                "DentalCore DX: CBCT viewer, 3D segmentation into teeth, bone and canal, 3D periodontal chart, implant planning with a printable surgical guide",
+                "AI-assisted reading of panoramic and periapical X-rays and AI cephalometry; the dentist confirms or discards every mark",
+                "Appointment scheduling with 7 automatic messages through the official WhatsApp (Meta) API",
+                "Included video consultations: encrypted browser-to-browser, not recorded, up to 3 people",
+                "Electronic invoicing in 8 countries: ARCA, CFDI 4.0 (SAT), SII, DIAN, SUNAT, SRI, DGI and SIFEN",
+                "Payments by Mercado Pago QR or link (Argentina) and by card or PayPal (all countries)",
+                "HL7 FHIR R5 export and import, FHIR R4 import; SNOMED CT, LOINC, ISO 3950 (FDI); DICOM",
+                "An isolated database per clinic, AES-256-GCM encrypted backups and an immutable audit log; follows ISO/IEC 27001 controls (not certified)",
+                "Web app and Windows 10/11 desktop app",
+            ],
         },
-    },
-    citation: {
-        "@type": "ScholarlyArticle",
-        name: "DentalCore: Design and Implementation of a Rule-Based Clinical Decision Support System (CDSS) for Primary-Care Dentistry in Latin America",
-        url: "https://zenodo.org/records/20821942",
-        identifier: "10.5281/zenodo.20821942",
-        datePublished: "2026",
-        author: { "@type": "Person", name: "Alfredo Di Tullio" },
-        publisher: { "@type": "Organization", name: "Zenodo" },
-        license: "https://creativecommons.org/licenses/by/4.0/",
-    },
-    areaServed: { "@type": "Place", name: "Latin America" },
-    inLanguage: ["es", "en"],
-    featureList: [
-        "First dental Clinical Decision Support System (CDSS)",
-        "Oral pathology detection engine — 62 clinically audited entities",
-        "Referral alarm channel with cited sources (NICE NG12, AAOMS, WHO)",
-        "Medical interconsultation motor (18 conditions × 9 procedures)",
-        "Pharmacological interaction checker",
-        "Pediatric dose calculator",
-        "Treatment planning motor with 7 phases",
-        "Radiographic analysis with computer vision",
-        "Voice-to-text clinical notes in Spanish",
-        "WhatsApp bot with 9 automations",
-        "MercadoPago integrated payments",
+        {
+            "@type": "Person",
+            "@id": "https://dentalcore.app/about#ignacio-naveilhan",
+            name: "Ignacio Naveilhan",
+            jobTitle: "CTO",
+            worksFor: { "@id": "https://dentalcore.app/#organization" },
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://www.alfredoditullio.com/projects/dentalcore#webpage",
+            url: "https://www.alfredoditullio.com/projects/dentalcore",
+            name: "DentalCore",
+            about: { "@id": "https://dentalcore.app/#software" },
+            author: { "@id": "https://www.alfredoditullio.com/#person" },
+            isPartOf: { "@id": "https://www.alfredoditullio.com/#website" },
+            inLanguage: ["en", "es"],
+        },
     ],
 };
 
@@ -126,53 +141,6 @@ export default function DentalCoreLayout({ children }: { children: React.ReactNo
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <noscript>
-                <article>
-                    <h1>DentalCore — First Clinical Decision Support System (CDSS) for Dentistry in Latin America</h1>
-                    <p>
-                        DentalCore is the first Clinical Decision Support System (CDSS) designed for
-                        primary-care dentistry in Latin America. Created by Alfredo Di Tullio — dentist,
-                        full-stack developer, and researcher (ORCID: 0009-0008-7398-9549).
-                    </p>
-                    <h2>What is DentalCore?</h2>
-                    <p>
-                        DentalCore is a comprehensive clinical platform that goes beyond traditional practice
-                        management software. It features 17 clinical engines that actively assist dentists
-                        during patient care: an oral pathology detection engine with 62 clinically audited entities
-                        (the first of its kind in dental software worldwide), a pharmacological interaction
-                        checker, a medical interconsultation motor covering 18 conditions across 9 dental
-                        procedures, a pediatric dose calculator, and a treatment planning engine with 7 phases.
-                    </p>
-                    <h2>Key Features</h2>
-                    <ul>
-                        <li>Digital odontogram with 47 clinical finding codes</li>
-                        <li>Oral pathology detection engine — 62 clinically audited entities</li>
-                        <li>Referral alarm channel with cited sources (NICE NG12, AAOMS, WHO)</li>
-                        <li>Pharmacological interaction checker</li>
-                        <li>Medical interconsultation motor (18 conditions × 9 procedures)</li>
-                        <li>Pediatric dose calculator</li>
-                        <li>Treatment planning with 7-phase inference engine</li>
-                        <li>AI-powered radiographic analysis with computer vision</li>
-                        <li>Voice-to-text clinical notes in Spanish</li>
-                        <li>WhatsApp bot with 9 automations</li>
-                        <li>MercadoPago integrated payments</li>
-                        <li>Patient portal with mobile-first access</li>
-                        <li>Periodontal charting and endodontics modules</li>
-                    </ul>
-                    <h2>Academic Research</h2>
-                    <p>
-                        Published paper: &quot;DentalCore: Design and Implementation of a Rule-Based Clinical
-                        Decision Support System (CDSS) for Primary-Care Dentistry in Latin America&quot;
-                        — Alfredo Di Tullio, 2026. DOI: 10.5281/zenodo.20821942. Published on Zenodo
-                        under Creative Commons BY 4.0 license.
-                    </p>
-                    <h2>Available In</h2>
-                    <p>Argentina, México, Colombia, Chile, Perú, Ecuador, Uruguay, Paraguay, Bolivia, Costa Rica, República Dominicana, Guatemala.</p>
-                    <h2>Technology</h2>
-                    <p>Built with React 19, TypeScript, Supabase (Auth, PostgreSQL, Storage, Edge Functions), Zustand, Google Gemini AI, and Vite.</p>
-                    <p>Visit: <a href="https://dentalcore.app">dentalcore.app</a></p>
-                </article>
-            </noscript>
             {children}
         </>
     );

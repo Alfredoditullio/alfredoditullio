@@ -136,10 +136,10 @@ export default function Home() {
                         </h3>
                         <p className="card__text">{t(featured, "cardText")}</p>
                         <div className="card__meta">
-                            <span className="tag">React 19</span>
-                            <span className="tag">TypeScript</span>
-                            <span className="tag">Supabase</span>
-                            <span className="tag">Zustand</span>
+                            <span className="tag">CDSS</span>
+                            <span className="tag">DentalCore DX</span>
+                            <span className="tag">HL7 FHIR</span>
+                            <span className="tag">DICOM</span>
                         </div>
                         <span className="card__cta">
                             {t(featured, "readMore")}{" "}

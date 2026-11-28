@@ -5355,3 +5355,126 @@ a:hover {
     font-weight: 600;
     color: var(--accent);
 }
+
+/* ---------- DentalCore page ---------- */
+.stats-row--three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.stats-row--four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.rule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.dc-note {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--fg-muted);
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.status-pill--testing {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+}
+
+.status-pill--soon {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+}
+
+.check-list {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+}
+
+.check-list li {
+    position: relative;
+    padding-left: 1.75rem;
+    font-size: 0.9688rem;
+    line-height: 1.6;
+    color: var(--fg-muted);
+}
+
+.check-list li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+.dc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.dc-link:hover {
+    text-decoration: underline;
+}
+
+.module-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.module-chips .tag {
+    font-size: 0.8125rem;
+    padding: 0.45rem 0.95rem;
+    color: var(--fg);
+}
+
+@media (max-width: 768px) {
+    /* Long status text must wrap instead of eating the side gutter. */
+    .status-pill {
+        white-space: normal;
+        line-height: 1.35;
+    }
+    .section__title .status-pill {
+        display: inline-block;
+        margin-top: 0.5rem;
+    }
+    .stats-row--four {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .stats-row--three,
+    .rule-grid {
+        grid-template-columns: 1fr;
+    }
+}

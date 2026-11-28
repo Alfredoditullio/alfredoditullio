@@ -37,8 +37,8 @@ export async function generateMetadata({
     );
     const description = byLocale(
         locale,
-        "Dentist (M.N. 40.973), researcher and full-stack developer. Founder and creator of DentalCore, the first Clinical Decision Support System (CDSS) for dentistry in Latin America. Author of «Inteligencia Artificial para Odontólogos» and two books on philosophy and travel.",
-        "Odontólogo (M.N. 40.973), investigador y desarrollador full-stack. Fundador y creador de DentalCore, el primer Sistema de Apoyo a la Decisión Clínica (CDSS) para odontología en América Latina. Autor de «Inteligencia Artificial para Odontólogos» y de dos libros sobre filosofía y viajes."
+        "Dentist (M.N. 40.973), researcher and full-stack developer. Founder and creator of DentalCore, a health information system for dentistry with clinical decision support (CDSS) used in 8 Latin American countries. Author of «Inteligencia Artificial para Odontólogos» and two books on philosophy and travel.",
+        "Odontólogo (M.N. 40.973), investigador y desarrollador full-stack. Fundador y creador de DentalCore, un sistema de información en salud para odontología con soporte a la decisión clínica (CDSS) en uso en 8 países de América Latina. Autor de «Inteligencia Artificial para Odontólogos» y de dos libros sobre filosofía y viajes."
     );
 
     return {
@@ -99,7 +99,7 @@ const jsonLd = {
             email: "info@alfredoditullio.com",
             jobTitle: ["Dentist", "Researcher", "Full-Stack Developer", "Writer"],
             description:
-                "Argentinian dentist (UNLP, M.N. 40.973) and researcher in artificial intelligence applied to dentistry. Founder and creator of DentalCore, a health information system (HIS) for dentistry with clinical decision support (CDSS) built around 17 clinical engines. He also directs DentalCore Academy, its continuing-education arm, where he teaches artificial intelligence applied to dentistry. Author of «Inteligencia Artificial para Odontólogos». Philosophy graduate, tourism technician, former Michelin-star cook.",
+                "Argentinian dentist (UNLP, M.N. 40.973) and researcher in artificial intelligence applied to dentistry. Founder and creator of DentalCore, a health information system (HIS) for dentistry with clinical decision support (CDSS) built around 14 rule-based clinical engines, in use in 8 Latin American countries. He also directs DentalCore Academy, its continuing-education arm, where he teaches artificial intelligence applied to dentistry. Author of «Inteligencia Artificial para Odontólogos». Philosophy graduate, tourism technician, former Michelin-star cook.",
             alumniOf: [
                 { "@type": "EducationalOrganization", name: "Universidad Nacional de La Plata" },
                 { "@type": "EducationalOrganization", name: "Universidad TECH" },
