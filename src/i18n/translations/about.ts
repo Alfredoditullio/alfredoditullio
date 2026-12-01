@@ -41,8 +41,8 @@ export const aboutAuthority: Dict = {
         es: "Academia Americana de Inteligencia Artificial en Odontología (AAAI-D)",
     },
     rcaaFull: {
-        en: "Red de Científicos Argentinos en Australia (RCAA)",
-        es: "Red de Científicos Argentinos en Australia (RCAA)",
+        en: "Red de Científicos Argentinos en Australia (RCAAus)",
+        es: "Red de Científicos Argentinos en Australia (RCAAus)",
     },
     stanford: {
         en: "AI in Health · Stanford Online",

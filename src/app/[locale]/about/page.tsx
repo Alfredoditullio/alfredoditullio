@@ -80,7 +80,7 @@ export default function About() {
                                     <li className="creds__item">{t(aboutAuthority, "aaaid")}</li>
                                     <li className="creds__item">
                                         <a
-                                            href="https://www.rcaa.org.au/"
+                                            href={`https://www.rcaaus.org/${locale}`}
                                             target="_blank"
                                             rel="noreferrer"
                                             className="creds__link"

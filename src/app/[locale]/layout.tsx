@@ -156,8 +156,10 @@ const jsonLd = {
                 },
                 {
                     "@type": "Organization",
-                    name: "Red de Científicos Argentinos en Australia (RCAA)",
-                    alternateName: "Network of Argentine Scientists in Australia",
+                    "@id": "https://www.rcaaus.org/#organization",
+                    name: "Red de Científicos Argentinos en Australia (RCAAus)",
+                    alternateName: ["RCAAus", "Network of Argentine Scientists in Australia"],
+                    url: "https://www.rcaaus.org",
                 },
             ],
             hasCredential: [
@@ -236,6 +238,17 @@ const jsonLd = {
                 "Continuing-education arm of DentalCore. Live online courses on artificial intelligence applied to dentistry.",
             parentOrganization: { "@id": "https://dentalcore.app/#organization" },
             founder: { "@id": `${BASE}/#person` },
+        },
+        {
+            // The network's platform, designed and built by Alfredo. He is a
+            // member of the network, not its founder (it dates from 2017).
+            "@type": "WebSite",
+            "@id": "https://www.rcaaus.org/#website",
+            name: "RCAAus — Red de Científicos Argentinos en Australia",
+            url: "https://www.rcaaus.org",
+            inLanguage: ["es", "en"],
+            publisher: { "@id": "https://www.rcaaus.org/#organization" },
+            creator: { "@id": `${BASE}/#person` },
         },
         {
             "@type": "Book",

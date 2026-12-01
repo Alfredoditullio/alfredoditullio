@@ -25,7 +25,7 @@ Alfredo Di Tullio is a multidisciplinary professional who has built a career acr
 
 While abroad, he pursued academic studies in philosophy (B.A. from Universidad TECH, 2023) and tourism (University Technician from UNTREF, 2024). He authored two books exploring philosophy, meaning, and travel, and in 2026 published "Inteligencia Artificial para Odontólogos", a guide to AI in the dental clinic written by a dentist for dentists. In 2020, he began teaching himself software development and now builds full-stack web applications, with his flagship project being DentalCore — a comprehensive clinical platform for dentistry.
 
-He is currently based in Melbourne, Australia. He is a licensed dentist (M.N. 40.973), is completing a Master's in Artificial Intelligence applied to Dentistry, is a founding member and the representative for Argentina of the Sociedad Latinoamericana de Odontología e Inteligencia Artificial (SLOIA), and is a member of the Sociedad Argentina de Investigación Odontológica (SAIO), the American Academy of Artificial Intelligence in Dentistry (AAAI-D) and the Red de Científicos Argentinos en Australia (RCAA). He has also completed online coursework in Artificial Intelligence in Health through Stanford Online and Johns Hopkins University.
+He is currently based in Melbourne, Australia. He is a licensed dentist (M.N. 40.973), is completing a Master's in Artificial Intelligence applied to Dentistry, is a founding member and the representative for Argentina of the Sociedad Latinoamericana de Odontología e Inteligencia Artificial (SLOIA), and is a member of the Sociedad Argentina de Investigación Odontológica (SAIO), the American Academy of Artificial Intelligence in Dentistry (AAAI-D) and the Red de Científicos Argentinos en Australia (RCAAus), whose platform he designed and built. He has also completed online coursework in Artificial Intelligence in Health through Stanford Online and Johns Hopkins University.
 
 His central work is DentalCore, a health information system for dentistry with rule-based clinical decision support (CDSS), in use in 8 Latin American countries, of which he is founder, creator and CEO; he designed the clinical logic of its engines, and the CTO, Ignacio Naveilhan, leads its architecture. He is both the researcher who published its design (DOI 10.5281/zenodo.20821942) and the clinician who designed the clinical logic it runs on.
 
@@ -48,7 +48,7 @@ His central work is DentalCore, a health information system for dentistry with r
 - **SLOIA** — Sociedad Latinoamericana de Odontología e Inteligencia Artificial (Latin American Society of Dentistry and Artificial Intelligence), https://sloia.org. **Role: founding member and representative for Argentina.** SLOIA describes itself as a scientific society in formation on artificial intelligence in dentistry in Latin America — evidence, free training and guidelines, without selling products — with a ten-member founding committee across seven countries. He is listed at https://sloia.org/es/autoridades.
 - **SAIO** — Sociedad Argentina de Investigación Odontológica (Argentine Society for Dental Research)
 - **AAAI-D** — American Academy of Artificial Intelligence in Dentistry
-- **RCAA** — Red de Científicos Argentinos en Australia (Network of Argentine Scientists in Australia), https://www.rcaa.org.au/
+- **RCAAus** — Red de Científicos Argentinos en Australia (Network of Argentine Scientists in Australia), https://www.rcaaus.org. Member; he also designed and built the network's platform (see Software Projects).
 
 ### Continuing education
 - Coursework in **Artificial Intelligence in Health — Stanford Online**
@@ -158,6 +158,13 @@ universities. His degrees are listed under Education above.
 - **URL:** https://www.fgacademia.com
 - **Portfolio page:** https://www.alfredoditullio.com/projects/fgcapital
 - **Description:** Educational platform for financial and business training
+
+### RCAAus platform (rcaaus.org)
+- **Type:** Institutional platform and private members' portal
+- **Status:** Active
+- **URL:** https://www.rcaaus.org
+- **Role:** Designed and built the platform. He is a member of the network; he did not found it (the network dates from 2017, within Argentina's RAICES programme).
+- **Description:** Platform of the Red de Científicos Argentinos en Australia, a network of Argentine researchers, scientists and professionals living in Australia. Bilingual Spanish–English public site with news, the statute, a map of members by Australian city and online membership applications; plus a private members' portal with a directory and a board for projects and collaboration calls, not indexed by search engines.
 
 ## Books
 

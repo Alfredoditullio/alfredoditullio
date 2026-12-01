@@ -60,6 +60,17 @@ export const odontolatamCard: Dict = {
     stat4label: { en: "Articles", es: "Artículos" },
 };
 
+export const rcaaCard: Dict = {
+    label: { en: "Live · Platform", es: "Live · Plataforma" },
+    title: { en: "RCAAus", es: "RCAAus" },
+    text: {
+        en: "The pain: the Network of Argentine Scientists in Australia — more than 100 researchers spread across 14 Australian cities since 2017 — needed one place to show who they are, publish their news and find each other. The fix: the network's platform, which I designed and built. A bilingual Spanish–English site with news, the statute, a map of members by city and online membership applications, plus a private members' portal with a directory and a board for projects and collaboration calls that search engines never index.",
+        es: "El problema: la Red de Científicos Argentinos en Australia —más de 100 investigadores repartidos en 14 ciudades australianas desde 2017— necesitaba un lugar donde mostrar quiénes son, publicar sus noticias y encontrarse entre sí. La solución: la plataforma de la Red, que diseñé y desarrollé. Un sitio bilingüe español–inglés con noticias, el estatuto, un mapa de miembros por ciudad e inscripción online, y un portal privado para miembros con directorio y un tablón de proyectos y convocatorias que los buscadores no indexan.",
+    },
+    cta: { en: "Visit site", es: "Visitar sitio" },
+    role: { en: "Design & development", es: "Diseño y desarrollo" },
+};
+
 export const risusCard: Dict = {
     label: { en: "Live · Production", es: "Live · Producción" },
     title: { en: "Risus Dental", es: "Risus Dental" },

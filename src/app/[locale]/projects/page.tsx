@@ -8,11 +8,12 @@ import {
     dcCard,
     odontolatamCard,
     fgCard,
+    rcaaCard,
     risusCard,
 } from "@/i18n/translations/projects";
 
 export default function Projects() {
-    const { t } = useLanguage();
+    const { locale, t } = useLanguage();
 
     return (
         <div className="container page">
@@ -91,6 +92,26 @@ export default function Projects() {
                             <span className="card__cta">{t(fgCard, "readMore")} <i className="fa-solid fa-arrow-right"></i></span>
                         </div>
                     </Link>
+                </Reveal>
+
+                {/* RCAAus — platform designed and built by Alfredo */}
+                <Reveal delay={4}>
+                    <a href={`https://www.rcaaus.org/${locale}`} target="_blank" rel="noreferrer" className="card project-card">
+                        <div className="project-card__image-wrap">
+                            <img src="/assets/img/portfolio/rcaaus.webp" alt="RCAAus — Red de Científicos Argentinos en Australia" className="project-card__image" />
+                        </div>
+                        <div className="project-card__body">
+                            <span className="card__label">{t(rcaaCard, "label")}</span>
+                            <h3 className="card__title">{t(rcaaCard, "title")}</h3>
+                            <p className="card__text">{t(rcaaCard, "text")}</p>
+                            <div className="card__meta">
+                                <span className="tag tag--accent">{t(rcaaCard, "role")}</span>
+                                <span className="tag">Next.js</span>
+                                <span className="tag">ES / EN</span>
+                            </div>
+                            <span className="card__cta">{t(rcaaCard, "cta")} <i className="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                    </a>
                 </Reveal>
 
                 {/* Risus Dental */}
